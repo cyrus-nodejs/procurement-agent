@@ -1,0 +1,12 @@
+export enum UserRole {
+  SUPER_ADMIN = 'SUPER_ADMIN',
+
+  ADMIN = 'ADMIN',
+
+  MANAGER = 'MANAGER',
+
+  PROCUREMENT_OFFICER =
+    'PROCUREMENT_OFFICER',
+
+  VIEWER = 'VIEWER',
+}
