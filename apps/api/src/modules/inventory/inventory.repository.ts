@@ -36,6 +36,13 @@ export class InventoryRepository {
     return this.model.findOne({ name });
   }
 
+    async findById(productId:string) {
+    return  await this.model.findById(
+        productId,
+      );
+
+  }
+
   findLowStock() {
     return this.model.find({
       $expr: {

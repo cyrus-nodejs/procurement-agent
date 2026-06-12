@@ -8,7 +8,7 @@ registerForecastTools(
   server: any,
 ) {
   server.tool(
-    'forecast_stockout',
+    'generate_forecast',
 
     {
       currentStock:

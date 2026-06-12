@@ -1,36 +1,52 @@
 'use client';
 
-import { useQuery }
-from '@tanstack/react-query';
-
-import { api }
-from '@/lib/api';
+import { useProcurement } from '@/hooks/useProcurement';
 
 export default function ProcurementTable() {
-  const { data } = useQuery({
-    queryKey: ['procurement'],
+  const {
+    tasks,
+    isLoading,
+  } = useProcurement();
 
-    queryFn: async () => {
-      const response =
-        await api.get(
-          '/procurement',
-        );
-
-      return response.data;
-    },
-  });
+  if (isLoading) {
+    return <p>Loading...</p>;
+  }
 
   return (
-    <div>
-      {data?.map(
-        (task: any) => (
-          <div
-            key={task._id}
-          >
-            {task.reason}
-          </div>
-        ),
-      )}
-    </div>
+    <table className="w-full border">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {tasks?.map(
+          (task: any) => (
+            <tr key={task._id}>
+              <td>
+                {
+                  task.productName
+                }
+              </td>
+
+              <td>
+                {
+                  task.quantity
+                }
+              </td>
+
+              <td>
+                {
+                  task.status
+                }
+              </td>
+            </tr>
+          ),
+        )}
+      </tbody>
+    </table>
   );
 }

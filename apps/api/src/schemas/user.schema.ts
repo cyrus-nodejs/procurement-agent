@@ -4,9 +4,7 @@ import { UserRole } from "../common/utils/enums.utils";
 
 export type UserDocument = HydratedDocument<User>;
 
-@Schema({
-  timestamps: true,
-})
+
 @Schema({
   timestamps: true,
 })
@@ -26,7 +24,12 @@ export class User {
     enum: [UserRole],
     default: UserRole.VIEWER,
   })
-  role!: string;
+  role?: string;
+
+   @Prop({
+    default: true,
+  })
+  active?: boolean;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

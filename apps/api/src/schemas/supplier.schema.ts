@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, SchemaTypes, Types } from 'mongoose';
+import { HydratedDocument } from 'mongoose';
 
 
 export type SupplierDocument = HydratedDocument<Supplier>;
@@ -7,20 +7,20 @@ export type SupplierDocument = HydratedDocument<Supplier>;
 @Schema({ timestamps: true })
 export class Supplier {
   @Prop()
-  name!: string;
+  name?: string;
 
   @Prop()
-  email!: string;
+  email?: string;
 
   @Prop()
-  phone!: string;
+  phone?: string;
  @Prop()
-  address!: string;
+  address?: string;
 
   @Prop({
     default: 5,
   })
-  rating!: number;
+  rating?: number;
 }
 
 

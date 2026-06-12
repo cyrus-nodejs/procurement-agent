@@ -6,7 +6,7 @@ from '../tools/inventory.tool.js';
 import {
   generateReport,
 }
-from '../tools/reporting.tool.js';
+from '../tools/report.tool.js';
 
 import {
   runProcurementWorkflow,

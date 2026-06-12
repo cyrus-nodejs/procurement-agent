@@ -19,6 +19,11 @@ import { UsersModule } from './modules/users/users.module';
 import { QueueModule } from './modules/queue/queue.module';
 import { RedisModule } from './modules/redis/redis.module';
 import { AgentActionModule } from './modules/agent-action/agent-action.module';
+import { AuthTokenModule } from './modules/auth-token/auth-token.module';
+import { SupplierIntelligenceModule } from './modules/supplier-intelligence/supplier-intelligence.module';
+import { RiskModule } from './modules/risk/risk.module';
+import { RecommendationModule } from './modules/recommendation/recommendation.module';
+import { SupplierAnalysisModule } from './modules/supplier-analysis/supplier-analysis.module';
 
 @Module({
   imports: [
@@ -50,6 +55,12 @@ import { AgentActionModule } from './modules/agent-action/agent-action.module';
     QueueModule,
     RedisModule,
     AgentActionModule,
+    AuthTokenModule,
+    SupplierIntelligenceModule,
+    RiskModule,
+    RecommendationModule,
+    SupplierAnalysisModule,
+    
   ],
   controllers: [AppController],
   providers: [AppService],

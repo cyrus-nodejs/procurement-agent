@@ -13,19 +13,12 @@ export class CreateProductDto {
   @Min(0)
   currentStock!: number;
 
-  @IsNumber()
-  @Min(0)
+    @IsNumber()
   minimumStock!: number;
 
   @IsString()
   @IsNotEmpty()
   supplierId!: string;
 
-  @IsNumber()
-  @Min(0)
-  averageDailySales!: number;
 
-  @IsBoolean()
-  @IsOptional()
-  active?: boolean;
 }

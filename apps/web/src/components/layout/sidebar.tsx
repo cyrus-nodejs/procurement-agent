@@ -20,6 +20,22 @@ const items = [
     label: 'Reports',
     href: '/reports',
   },
+   {
+    label: 'Suppliers',
+    href: '/suppliers',
+  },
+   {
+    label: 'Risk',
+    href: '/risk',
+  },
+   {
+    label: 'Activity',
+    href: '/activity',
+  },
+   {
+    label: 'Copilot',
+    href: '/copilot',
+  },
 ];
 
 export function Sidebar() {

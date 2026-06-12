@@ -10,3 +10,10 @@ export enum UserRole {
 
   VIEWER = 'VIEWER',
 }
+
+export enum ProcurementStatus {
+  PENDING = 'PENDING',
+  APPROVED = 'APPROVED',
+  ORDERED = 'ORDERED',
+  COMPLETED = 'COMPLETED',
+}

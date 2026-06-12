@@ -24,4 +24,14 @@ export class ProcurementController {
   findAll() {
     return this.service.findAll();
   }
+
+   @Patch(':taskId/approve')
+  async approveTask(
+    @Param('taskId')
+    taskId: string,
+  ) {
+    return this.service.approveTask(
+      taskId,
+    );
+  }
 }

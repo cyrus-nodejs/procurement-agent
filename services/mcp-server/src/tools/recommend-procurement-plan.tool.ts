@@ -1,22 +1,28 @@
+import { z } from 'zod';
+
 import { api }
 from '../client/api.client.js';
 
-export function
-registerAuditTools(
+type RecommendProcurementPlanParams = {
+  productId: string;
+};
+
+export function registerRecommendationTools(
   server: any,
 ) {
   server.tool(
-    'log_agent_action',
+    'recommend_procurement_plan',
 
-    {},
+    {
+      productId: z.string(),
+    },
 
-    async (
-      payload:any,
-    ) => {
+    async ({
+      productId
+    }: RecommendProcurementPlanParams) => {
       const response =
         await api.post(
-          '/agent-actions',
-          payload,
+          `/recommendations/${productId}`,
         );
 
       return {

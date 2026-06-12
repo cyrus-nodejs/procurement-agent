@@ -1,16 +1,14 @@
-import { mcpClient }
-from './mcp.client.js';
+import { mcpClient } from './mcp.client.js';
+import { FunctionTool } from '@google/adk';
 
-export async function
-inventoryLowStock() {
-  return mcpClient.callTool(
-    'inventory_low_stock',
-  );
-}
+export const inventoryTool = new FunctionTool({
+  name: 'inventory_low_stock',
 
-export async function
-inventoryCheck() {
-  return mcpClient.callTool(
-    'inventory_check',
-  );
-}
+  description:
+    'Retrieve products that are below their minimum stock threshold.',
+
+  execute: async (_input: string) => {
+
+    return await mcpClient.callTool('inventory_low_stock', {});
+  },
+});

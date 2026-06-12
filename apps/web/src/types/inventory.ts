@@ -13,3 +13,16 @@ export interface Product {
 
   averageDailySales: number;
 }
+
+
+export interface InventoryItem {
+  _id: string;
+
+  name: string;
+
+  currentStock: number;
+
+  minimumStock: number;
+
+  supplierId: string;
+}

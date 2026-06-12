@@ -1,27 +1,19 @@
 'use client';
 
-import { useQuery }
-from '@tanstack/react-query';
-
-import { api }
-from '@/lib/api';
+import { useInventory } from '@/hooks/useInventory';
 
 export default function InventoryTable() {
-  const { data } = useQuery({
-    queryKey: ['inventory'],
+  const {
+    inventory,
+    isLoading,
+  } = useInventory();
 
-    queryFn: async () => {
-      const response =
-        await api.get(
-          '/inventory',
-        );
-
-      return response.data;
-    },
-  });
+  if (isLoading) {
+    return <p>Loading...</p>;
+  }
 
   return (
-    <table>
+    <table className="w-full border">
       <thead>
         <tr>
           <th>Name</th>
@@ -31,7 +23,7 @@ export default function InventoryTable() {
       </thead>
 
       <tbody>
-        {data?.map(
+        {inventory?.map(
           (item: any) => (
             <tr key={item._id}>
               <td>

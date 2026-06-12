@@ -10,16 +10,16 @@ export class Forecast {
   productId!: string;
 
   @Prop()
-  currentStock!: number;
+  currentStock?: number;
 
   @Prop()
-  averageDailySales!: number;
+  averageDailySales?: number;
 
   @Prop()
-  daysUntilStockout!: number;
+  daysUntilStockout?: number;
 
   @Prop()
-  recommendedOrderQuantity!: number;
+  recommendedOrderQuantity?: number;
 }
 
 export const ForecastSchema = SchemaFactory.createForClass(Forecast);

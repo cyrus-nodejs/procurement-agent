@@ -1,26 +1,95 @@
-import { Injectable } from '@nestjs/common';
-import { CreateAuthDto } from './dto/create-auth.dto';
-import { UpdateAuthDto } from './dto/update-auth.dto';
-
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import * as bcrypt from 'bcrypt';
+import {InjectModel} from '@nestjs/mongoose'
+import {User, UserDocument} from '../../schemas/user.schema'
+import {JwtService} from '@nestjs/jwt'
+import {Model} from 'mongoose'
+import {RegisterDto} from './dto/register.dto'
+import {LoginDto} from './dto/login.dto'
+ 
 @Injectable()
 export class AuthService {
-  create(createAuthDto: CreateAuthDto) {
-    return 'This action adds a new auth';
+  constructor(
+    @InjectModel(User.name)
+    private readonly userModel:
+      Model<User>,
+
+    private readonly jwtService:
+      JwtService,
+  ) {}
+
+  async register(
+    dto: RegisterDto,
+  ) {
+    const hashedPassword =
+      await bcrypt.hash(
+        dto.password,
+        12,
+      );
+
+    const user =
+      await this.userModel.create({
+        ...dto,
+        password:
+          hashedPassword,
+      });
+
+    return this.generateToken(
+      user,
+    );
   }
 
-  findAll() {
-    return `This action returns all auth`;
+  async login(
+    dto: LoginDto,
+  ) {
+    const user =
+      await this.userModel.findOne({
+        email: dto.email,
+      });
+
+    if (!user) {
+      throw new UnauthorizedException();
+    }
+
+    const isValid =
+      await bcrypt.compare(
+        dto.password,
+        user.password,
+      );
+
+    if (!isValid) {
+      throw new UnauthorizedException();
+    }
+
+    return this.generateToken(
+      user,
+    );
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} auth`;
-  }
+  generateToken(
+    user: UserDocument,
+  ) {
+    const payload = {
+      sub: user._id,
 
-  update(id: number, updateAuthDto: UpdateAuthDto) {
-    return `This action updates a #${id} auth`;
-  }
+      email: user.email,
 
-  remove(id: number) {
-    return `This action removes a #${id} auth`;
+      role: user.role,
+    };
+
+    return {
+      accessToken:
+        this.jwtService.sign(
+          payload,
+        ),
+
+      user: {
+        id: user._id,
+
+        email: user.email,
+
+        role: user.role,
+      },
+    };
   }
 }

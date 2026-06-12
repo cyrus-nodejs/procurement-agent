@@ -30,6 +30,10 @@ export class SupplierRepository {
   }
 
   findAll() {
-    return this.model.find();
+    return this.model.find().lean();
+  }
+
+  findById(supplierId:string) {
+    return this.model.findById(supplierId);
   }
 }

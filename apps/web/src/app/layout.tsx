@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Providers from './providers';
-import { Sidebar } from '@/components/layout/sidebar';
-import { Header } from '@/components/layout/header';
 
+import { DashboardShell } from '@/components/layout/dashboard-shell';
 
 import localFont from 'next/font/local';
 import React from 'react';
@@ -26,6 +25,7 @@ export const metadata: Metadata = {
 
 
 
+
 export default function RootLayout({
   children,
 }: {
@@ -33,20 +33,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <div className="flex">
-          <Sidebar />
-
-          <div className="flex-1">
-            <Header />
-
-            <main>
-                <Providers>
-              {children}
-              </Providers>
-              </main>
-          </div>
-        </div>
+      <body>
+        <DashboardShell>
+          {children}
+        </DashboardShell>
       </body>
     </html>
   );

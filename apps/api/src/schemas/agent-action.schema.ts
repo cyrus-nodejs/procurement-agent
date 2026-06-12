@@ -9,26 +9,26 @@ export type AgentActionDocument = HydratedDocument<AgentAction>;
 })
 export class AgentAction {
   @Prop()
-  action!: string;
+  action?: string;
 
   @Prop()
-  toolName!: string;
+  toolName?: string;
 
   @Prop()
-  reasoning!: string;
+  reasoning?: string;
 
   @Prop({
     type: Object,
   })
-  payload!: Record<string, any>;
+  payload?: Record<string, any>;
 
   @Prop()
-  executionTimeMs!: number;
+  executionTimeMs?: number;
 
   @Prop({
     default: true,
   })
-  successful!: boolean;
+  successful?: boolean;
 }
 
 export const AgentActionSchema = SchemaFactory.createForClass(AgentAction);

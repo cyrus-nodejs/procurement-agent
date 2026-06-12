@@ -1,34 +1,37 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument} from 'mongoose';
 
-
+import {ProcurementStatus} from '../common/utils/enums.utils'
 export type ProcurementTaskDocument = HydratedDocument<ProcurementTask>;
 
 @Schema({ timestamps: true })
 export class ProcurementTask {
   @Prop()
-  productId!: string;
+  productId?: string;
 
   @Prop()
-  supplierId!: string;
+  supplierId?: string;
 
   @Prop()
-  quantity!: number;
+  quantity?: number;
 
   @Prop({
-    default: 'pending',
+     type: String,
+    enum: Object.values(ProcurementStatus),
+    default: ProcurementStatus.PENDING,
   })
-  status!:
-    | 'pending'
-    | 'approved'
-    | 'ordered'
-    | 'completed';
+  status?:ProcurementStatus
+ 
+@Prop()
+approvedAt?: Date;
+
+@Prop()
+approvedBy?: string;
+  @Prop()
+  reason?: string;
 
   @Prop()
-  reason!: string;
-
-  @Prop()
-  createdBy!: string;
+  createdBy?: string;
 }
 
 export const ProcurementTaskSchema = SchemaFactory.createForClass(ProcurementTask);

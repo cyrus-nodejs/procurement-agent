@@ -1,36 +1,69 @@
 'use client';
 
-import { useQuery }
-from '@tanstack/react-query';
-
-import { api }
-from '@/lib/api';
+import { useReports } from '@/hooks/useReports';
 
 export default function ReportsTable() {
-  const { data } = useQuery({
-    queryKey: ['reports'],
+  const {
+    reports,
+    isLoading,
+  } = useReports();
 
-    queryFn: async () => {
-      const response =
-        await api.get(
-          '/reports',
-        );
-
-      return response.data;
-    },
-  });
+  if (isLoading) {
+    return <div>Loading reports...</div>;
+  }
 
   return (
-    <div>
-      {data?.map(
-        (report: any) => (
-          <div
-            key={report._id}
-          >
-            {report.title}
-          </div>
-        ),
-      )}
+    <div className="rounded-xl border bg-white">
+      <table className="w-full">
+        <thead>
+          <tr className="border-b">
+            <th className="p-3 text-left">
+              Title
+            </th>
+
+            <th className="p-3 text-left">
+              Type
+            </th>
+
+            <th className="p-3 text-left">
+              Generated
+            </th>
+
+            <th className="p-3 text-left">
+              Status
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {reports?.map(
+            (report: any) => (
+              <tr
+                key={report._id}
+                className="border-b"
+              >
+                <td className="p-3">
+                  {report.title}
+                </td>
+
+                <td className="p-3">
+                  {report.type}
+                </td>
+
+                <td className="p-3">
+                  {new Date(
+                    report.createdAt,
+                  ).toLocaleString()}
+                </td>
+
+                <td className="p-3">
+                  {report.status}
+                </td>
+              </tr>
+            ),
+          )}
+        </tbody>
+      </table>
     </div>
   );
 }

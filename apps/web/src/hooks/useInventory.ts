@@ -1,34 +1,25 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import useSWR from 'swr';
 
 export function useInventory() {
-  const [data, setData] =
-    useState([]);
+  const fetcher = (
+    url: string,
+  ) =>
+    fetch(url).then((r) =>
+      r.json(),
+    );
 
-  const [loading, setLoading] =
-    useState(true);
-
-  useEffect(() => {
-    async function load() {
-      const response =
-        await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/inventory`,
-        );
-
-      const result =
-        await response.json();
-
-      setData(result);
-
-      setLoading(false);
-    }
-
-    load();
-  }, []);
+  const {
+    data,
+    isLoading,
+  } = useSWR(
+    `${process.env.NEXT_PUBLIC_API_URL}/inventory`,
+    fetcher,
+  );
 
   return {
-    data,
-    loading,
+    inventory: data,
+    isLoading,
   };
 }

@@ -1,14 +1,22 @@
-import MetricsCards
-from '@/components/dashboard/metrics-cards';
+import InventoryKpis
+from '@/components/inventory/inventory-kpis';
 
-export default function Dashboard() {
+export default function DashboardPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">
-        Operations Dashboard
-      </h1>
+      <InventoryKpis />
 
-      <MetricsCards />
+      <div>
+        Charts
+      </div>
+
+      <div>
+        Recent Procurement Tasks
+      </div>
+
+      <div>
+        Risk Alerts
+      </div>
     </div>
   );
 }

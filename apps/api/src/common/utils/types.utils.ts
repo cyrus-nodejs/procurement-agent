@@ -1,0 +1,1 @@
+export type ProcurementStatus =    'pending' | 'approved'| 'ordered' | 'completed'

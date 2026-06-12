@@ -12,6 +12,9 @@ import {
   AgentAction,
 } from '../../schemas/agent-action.schema';
 
+import {
+  CreateAgentActionDto,
+} from './dto/create-agent-action.dto';
 
 @Injectable()
 export class AgentActionService {
@@ -23,11 +26,19 @@ export class AgentActionService {
       Model<AgentAction>,
   ) {}
 
-  log(data: any) {
-    return this.model.create(data);
+  async create(
+    dto: CreateAgentActionDto,
+  ) {
+    return this.model.create(
+      dto,
+    );
   }
 
-  findAll() {
-    return this.model.find();
+  async findAll() {
+    return this.model
+      .find()
+      .sort({
+        createdAt: -1,
+      });
   }
 }

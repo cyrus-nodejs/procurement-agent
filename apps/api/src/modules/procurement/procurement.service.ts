@@ -16,4 +16,8 @@ export class ProcurementService {
   findAll() {
     return this.repo.findAll();
   }
+
+    approveTask(taskId: string,) {
+    return this.repo.approveTask(taskId)
+    }
 }

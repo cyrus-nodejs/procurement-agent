@@ -7,22 +7,22 @@ export type ProductDocument = HydratedDocument<Product>;
 @Schema({ timestamps: true })
 export class Product {
   @Prop()
-  name!: string;
+  name?: string;
 
   @Prop()
-  sku!: string;
+  sku?: string;
 
   @Prop()
   currentStock!: number;
 
   @Prop()
-  minimumStock!: number;
+  minimumStock?: number;
 
   @Prop()
-  supplierId!: string;
+  supplierId?: string;
 
   @Prop()
-  averageDailySales!: number;
+  averageDailySales?: number;
 
     @Prop({
     default: true,

@@ -1,13 +1,13 @@
 
 
 import { Router } from 'express';
-import { reviewOperations } from '../services/review-operations.js';
+import { chatWithAgent } from '../services/agent.service.js';
 
 const router = Router();
 
-router.post('/review', async (req, res) => {
-  const result = await reviewOperations(
-    req.body.prompt,
+router.post('/chat', async (req, res) => {
+  const result = await chatWithAgent(
+    req.body.message,
   );
 
   res.json(result);

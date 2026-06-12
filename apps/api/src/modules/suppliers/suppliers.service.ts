@@ -15,4 +15,8 @@ export class SuppliersService {
   findAll() {
     return this.repo.findAll();
   }
+
+    findById(supplierId:string) {
+    return this.repo.findById(supplierId);
+  }
 }

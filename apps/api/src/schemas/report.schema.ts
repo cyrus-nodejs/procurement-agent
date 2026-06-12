@@ -7,13 +7,13 @@ export type ReportDocument = HydratedDocument<Report>;
 @Schema({ timestamps: true })
 export class Report {
   @Prop()
-  title!: string;
+  title?: string;
 
   @Prop()
-  summary!: string;
+  summary?: string;
 
   @Prop()
-  healthScore!: number;
+  healthScore?: number;
 
   @Prop({
     type: Object,

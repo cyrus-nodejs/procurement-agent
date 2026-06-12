@@ -1,9 +1,23 @@
-import { Module } from '@nestjs/common';
-import { QueueService } from './queue.service';
-import { QueueController } from './queue.controller';
+import { Module }
+from '@nestjs/common';
+
+import { BullModule }
+from '@nestjs/bullmq';
 
 @Module({
-  controllers: [QueueController],
-  providers: [QueueService],
+  imports: [
+    BullModule.forRoot({
+      connection: {
+        host:
+          process.env.REDIS_HOST,
+
+        port: Number(
+          process.env.REDIS_PORT,
+        ),
+      },
+    }),
+  ],
+
+  exports: [BullModule],
 })
 export class QueueModule {}
